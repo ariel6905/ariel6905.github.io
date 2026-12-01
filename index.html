@@ -1,0 +1,315 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruiyao Liu</title>
+<meta name="author" content="Ruiyao Liu">
+<meta name="description" content="Ruiyao Liu: robot learning for manipulation under uncertainty. Research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap">
+<script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<style>
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #ffffff; --surface: #f7f5f2; --border: #e5e1dc; --text: #20201e; --text-2: #6f6a64; --text-3: #8f8982;
+  --accent: #b34f27; --accent-soft: #f7e7de; --conf: #617347; --conf-soft: #edf0e6; --workshop: #26756c; --workshop-soft: #e2f0ee;
+  --demo: #b34f27; --demo-soft: #f7e7de;
+  --radius: 12px; --maxw: 880px; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161514; --surface: #1f1d1b; --border: #34302c; --text: #ece8e3; --text-2: #aaa39b; --text-3: #7f7870;
+  --accent: #e0855c; --accent-soft: #3a251a; --conf: #a9bb8a; --conf-soft: #252b1d; --workshop: #6cc1b5; --workshop-soft: #14302c;
+  --demo: #e0855c; --demo-soft: #3a251a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #161514; --surface: #1f1d1b; --border: #34302c; --text: #ece8e3; --text-2: #aaa39b; --text-3: #7f7870;
+  --accent: #e0855c; --accent-soft: #3a251a; --conf: #a9bb8a; --conf-soft: #252b1d; --workshop: #6cc1b5; --workshop-soft: #14302c;
+  --demo: #e0855c; --demo-soft: #3a251a; color-scheme: dark }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box }
+::selection { background: rgba(181, 84, 31, 0.22) }
+html { scroll-behavior: smooth; scroll-padding-top: 72px }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14.5px; line-height: 1.65; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility }
+a { color: var(--accent); text-decoration: none }
+a:hover { text-decoration: underline; text-underline-offset: 3px }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px }
+p { margin: 0 0 1em }
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px }
+section { padding: 40px 0 8px }
+h2 { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3);
+  margin: 0 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border) }
+
+/* ---------- Top bar ---------- */
+.topbar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(160%) blur(10px); -webkit-backdrop-filter: saturate(160%) blur(10px); border-bottom: 1px solid var(--border) }
+.topbar-inner { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px }
+.brand { font-weight: 600; color: var(--text); letter-spacing: -0.01em }
+.brand:hover { text-decoration: none }
+.topbar nav { display: flex; align-items: center; gap: 20px }
+.topbar nav a { color: var(--text-2); font-size: 13px; font-weight: 500 }
+.topbar nav a:hover { color: var(--text); text-decoration: none }
+.theme-toggle { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--border);
+  border-radius: 999px; background: transparent; color: var(--text-2); cursor: pointer }
+.theme-toggle:hover { color: var(--text); background: var(--surface) }
+.theme-toggle svg, .links svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.icon-sun { display: none }
+:root[data-theme="dark"] .icon-sun { display: block } :root[data-theme="dark"] .icon-moon { display: none }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .icon-sun { display: block } :root:not([data-theme="light"]) .icon-moon { display: none } }
+
+/* ---------- Profile ---------- */
+.profile { padding-top: 56px }
+.name { font-size: 37px; line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; margin: 0 0 8px }
+.role { color: var(--text-2); font-weight: 500; margin-bottom: 20px }
+.profile p:not(.role) { color: var(--text-2); max-width: 68ch }
+.profile strong { color: var(--text); font-weight: 600 }
+.profile strong.highlight { color: var(--accent) }
+.links { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px }
+.links a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border: 1px solid var(--border); border-radius: 999px;
+  color: var(--text); font-size: 13px; font-weight: 500; transition: background .15s, border-color .15s }
+.links a:hover { text-decoration: none; background: var(--surface); border-color: var(--text-3) }
+.links svg { stroke-width: 1.8 }
+
+/* ---------- Entries ---------- */
+.pub { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; padding: 16px; margin: 0 -16px 8px;
+  border-radius: var(--radius); transition: background .15s }
+.pub.text-only { grid-template-columns: 1fr }
+/* media plate after linzhanmou.com: border, soft two-layer shadow, lifts on hover */
+.pub-media { display: block; aspect-ratio: 16 / 10; margin-top: 0; border-radius: 8px; overflow: hidden; background: #fff; border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(20,20,19,.05), 0 4px 14px rgba(20,20,19,.09); transition: transform .25s ease, box-shadow .25s ease }
+:root[data-theme="dark"] .pub-media { box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 4px 14px rgba(0,0,0,.45) }
+.pub-media img { display: block; width: 100%; height: 100%; object-fit: contain }
+.pub-media.cover img { object-fit: cover }
+.pub-body { line-height: 1.45 }
+.pub-body h3 { font-size: 14.5px; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; margin: 0 0 4px }
+.pub-body h3 a { color: var(--text) }
+.pub-body h3 a:hover { color: var(--accent); text-decoration: none }
+.authors { color: var(--text-2); font-size: 13px; margin: 0 0 2px }
+.authors b { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--text-3); text-underline-offset: 3px }
+.venue-full { color: var(--text); font-size: 13px; font-weight: 500; margin: 0 }
+.tldr { color: color-mix(in srgb, var(--text) 72%, var(--text-2)); font-size: 13px; margin: 4px 0 0 }
+.venue { display: inline-block; font-size: 11px; font-weight: 600; line-height: 1; padding: 5px 9px; margin-right: 6px; border-radius: 6px;
+  background: var(--accent-soft); color: var(--accent); letter-spacing: 0.01em }
+.venue-conf { background: var(--conf-soft); color: var(--conf) }
+.venue-workshop { background: var(--workshop-soft); color: var(--workshop) }
+.venue-demo { background: var(--demo-soft); color: var(--demo) }
+.venue-muted { background: var(--surface); color: var(--text-2); border: 1px solid var(--border) }
+.pub:hover .venue-muted { background: var(--bg) }
+.pub-links { display: flex; flex-wrap: wrap; gap: 2px 6px; margin-top: 5px; font-size: 13px; color: var(--text-3) }
+.pub-links a { color: var(--text-2); text-transform: lowercase }
+.pub-links a::before { content: "["; color: var(--text-3) }
+.pub-links a::after { content: "]"; color: var(--text-3) }
+.pub-links a:hover { color: var(--accent); text-decoration: none }
+.pub-links a.demo-link { color: var(--accent) }
+.note { color: var(--text-3); font-size: 12px; margin: -8px 0 16px }
+
+/* ---------- Footer ---------- */
+.footer { margin-top: 48px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--border) }
+.footer p { color: var(--text-3); font-size: 12px; margin: 0; text-align: center }
+
+@media (max-width: 720px) {
+  body { font-size: 14px }
+  .container, .topbar-inner { padding: 0 16px }
+  .topbar nav { gap: 14px }
+  .topbar nav a { font-size: 12.5px }
+  .profile { padding-top: 32px }
+  .name { font-size: 30px }
+  .pub { grid-template-columns: 1fr; gap: 14px; padding: 12px; margin: 0 -12px 12px }
+}
+@media (max-width: 420px) { .brand { display: none } .topbar-inner { justify-content: flex-end } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }
+
+/* ---------- Header (layout from toruowo.github.io) ---------- */
+.wrap { width: min(100%, 1010px); margin: 0 auto; padding: 56px 24px 0 }
+.site-nav { display: flex; align-items: center; justify-content: flex-end; gap: 18px; margin-bottom: 40px }
+.intro-name { font-family: Newsreader, Georgia, "Times New Roman", serif; font-size: 31px; font-weight: 500; letter-spacing: -0.005em; line-height: 1; margin: 0; color: var(--text) }
+.nav-name { font-weight: 700; font-size: 24px; letter-spacing: -0.02em; line-height: 1; color: var(--text); text-decoration: none }
+.nav-name:hover { text-decoration: none; color: var(--accent) }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 14px; font-size: 0.818rem }
+.nav-links a { color: var(--text-2); text-decoration: none }
+.nav-links .theme-toggle { width: 28px; height: 28px; margin-left: 2px; border: 0 }
+.nav-links a:hover { color: var(--accent); text-decoration: none }
+.intro aside { order: -1; display: flex; flex-direction: column; justify-content: flex-end }
+.intro { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 60px; align-items: stretch; padding-bottom: 12px }
+.intro .intro-copy:last-child { margin-bottom: 0 }
+.intro .contact-list { margin-bottom: 0 }
+.intro .contact-list li:last-child { margin-bottom: 0 }
+.portrait { width: 100%; aspect-ratio: 1; border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+  display: grid; place-items: center; font-size: 52px; font-weight: 700; color: var(--text-3); letter-spacing: 0.02em }
+img.portrait { object-fit: cover; display: block }
+@media (min-width: 721px) { .intro img.portrait { width: 155px; align-self: flex-start }
+@media (min-width: 721px) { .intro .contact-list { position: relative; top: -4px } } }
+.contact { margin-top: 18px; color: var(--text-2); font-size: 0.837rem }
+.contact p { margin: 0 0 8px }
+.social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px }
+.social-links a { color: var(--text-2); display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; transition: color .15s, transform .15s }
+.social-links a:hover { color: var(--accent); transform: translateY(-1px) }
+.social-links svg { width: 21px; height: 21px; display: block; fill: currentColor }
+.contact-list { list-style: none; margin: 16px 0 0; padding: 0; font-size: 12.5px; line-height: 1.5 }
+.contact-list li { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; white-space: nowrap }
+.contact-list svg { width: 16px; height: 16px; flex: none; fill: var(--text) }
+.contact-list a { color: var(--accent) }
+.kicker { margin: 10px 0 0; color: var(--accent); font-size: 0.874rem; font-weight: 600 }
+.intro-copy { text-align: justify; text-wrap: pretty; max-width: none; margin: 20px 0 0; color: color-mix(in srgb, var(--text) 72%, var(--text-2)) }
+.intro-copy a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-decoration-thickness: 1px; text-underline-offset: 0.22em; transition: color .25s ease, text-decoration-color .25s ease }
+.intro-copy a { white-space: nowrap }
+.intro-copy .kw { color: var(--text); font-weight: 600 }
+.intro-copy strong { color: var(--text); font-weight: 600 }
+.intro-list { padding-left: 1.2em }
+.intro-list li { margin-bottom: 6px }
+.intro-list li::marker { color: var(--text-3) }
+.intro-copy a:hover { color: var(--accent); text-decoration-color: currentColor }
+.intro-cta { font-weight: 600 }
+.container { width: min(100%, 1010px); max-width: none }
+@media (max-width: 720px) {
+  .wrap { padding: 28px 16px 0 }
+  .site-nav { margin-bottom: 32px }
+  .intro { grid-template-columns: 1fr; gap: 24px; padding-bottom: 32px }
+  .intro aside { order: -1; display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center; justify-content: normal }
+  .social-links { justify-content: flex-start }
+  .contact { margin-top: 0 }
+  .portrait { font-size: 30px }
+  .intro aside { padding-top: 0 }
+  .intro-name { font-size: 25px }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav" aria-label="Primary">
+    <div class="nav-links">
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <header class="intro" id="top">
+    <div>
+      <h1 class="intro-name">Ruiyao Liu</h1>
+      <p class="intro-copy">Hi, I'm Ruiyao Liu, a senior undergraduate at <a href="https://www.xjtu.edu.cn/">Xi'an Jiaotong University</a>. I am currently a visiting student at the <a href="https://www.upenn.edu/">University of Pennsylvania</a>, where I am advised by <a href="https://www.cis.upenn.edu/~kostas/">Prof. Kostas Daniilidis</a> at the <a href="https://www.grasp.upenn.edu/">GRASP Laboratory</a>. Previously, I also worked with <a href="https://web.ece.hku.hk/~nwong/">Prof. Ngai Wong</a> and <a href="https://gr.xjtu.edu.cn/web/wei.ke/homepage">Prof. Wei Ke</a>.</p>
+      <p class="intro-copy">My research interests lie in <span class="kw">multimodal learning</span>, <span class="kw">active perception</span>, and <span class="kw">robot manipulation</span>. I am particularly interested in how multimodal foundation models represent concepts and ground them for understanding and generation, and how embodied agents can act on incomplete knowledge and adapt to real-world uncertainty through interaction.</p>
+    </div>
+    <aside>
+      <img class="portrait" src="images/portrait.jpg" alt="Ruiyao Liu">
+      <div class="contact">
+        <ul class="contact-list" aria-label="Contact">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5zm2.2.5 7.8 6.1L19.8 6zM20 7.9l-7.4 5.8a1 1 0 0 1-1.2 0L4 7.9V18h16z"/></svg><a href="mailto:liuruiyao767@gmail.com">liuruiyao767@gmail.com</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.111.82-.261.82-.577 0-.285-.011-1.04-.016-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.744.084-.729.084-.729 1.205.085 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.304-5.467-1.333-5.467-5.93 0-1.31.468-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23A11.47 11.47 0 0 1 12 6.099c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.608-2.807 5.624-5.479 5.921.43.371.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.289 0 .319.216.694.825.576C20.565 22.092 24 17.596 24 12.297c0-6.627-5.373-12-12-12"/></svg><a href="https://github.com/ariel6905">ariel6905</a></li>
+        </ul>
+      </div>
+    </aside>
+  </header>
+</div>
+
+<main class="container">
+  <!-- ============ Research ============ -->
+  <section id="research">
+    <h2>Research</h2>
+    <p class="note">* equal contribution</p>
+
+    <article class="pub">
+      <div class="pub-media cover">
+        <img src="images/hidden_kinematics.jpg" alt="" loading="lazy">
+      </div>
+      <div class="pub-body">
+        <h3>Learning to Explore Hidden Kinematics for Articulated Object Manipulation</h3>
+        <p class="authors"><b>Ruiyao&nbsp;Liu*</b>, Boshu&nbsp;Lei*, Zhuoyang&nbsp;Pan, Kostas&nbsp;Daniilidis</p>
+        <p class="venue-full">arXiv, 2026</p>
+        <p class="tldr">A policy that maintains a belief over an articulated object's joint type and parameters, learning to gather useful information to uncover its hidden kinematics.</p>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2609.36553">Paper</a><a href="https://hiddenkinematics.github.io/">Project Page</a><a href="https://github.com/ariel6905/HiddenKinematics">Code</a><a href="https://huggingface.co/datasets/arielyao/ArticuRiddle">Dataset</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-media">
+        <img src="images/mathgen.jpg" alt="" loading="lazy">
+      </div>
+      <div class="pub-body">
+        <h3>MathGen: Revealing the Illusion of Mathematical Competence through Text-to-Image Generation</h3>
+        <p class="authors"><b>Ruiyao&nbsp;Liu*</b>, Hui&nbsp;Shen*, Ping&nbsp;Zhang*, Yunta&nbsp;Hsieh, Yifan&nbsp;Zhang, Jing&nbsp;Xu, Qi&nbsp;Han, Junchen&nbsp;Li, Jiawei&nbsp;Lu, Jianing&nbsp;Ma, Jiaqi&nbsp;Mo, Sicheng&nbsp;Chen, Zhen&nbsp;Zhang, Zhongwei&nbsp;Wan, Jing&nbsp;Xiong, Xin&nbsp;Wang, Ziyuan&nbsp;Liu, Hangrui&nbsp;Cao, Ngai&nbsp;Wong</p>
+        <p class="venue-full">arXiv, 2026</p>
+        <p class="tldr">A benchmark that tests whether text-to-image models can faithfully render mathematical constraints, checking each generated image with an executable verifier script.</p>
+        <div class="pub-links"><a href="https://arxiv.org/abs/2603.27959">Paper</a><a href="https://mathgen-t2i.github.io/">Project Page</a><a href="https://github.com/Liuruiyao/MathGen">Code</a><a href="https://huggingface.co/datasets/arielyao/MathGen">Dataset</a></div>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-media">
+        <img src="images/counting.jpg" alt="" loading="lazy">
+      </div>
+      <div class="pub-body">
+        <h3>Hierarchical Hyperbolic Adaptation Enables Scale-Adaptive Conditioning for Zero-Shot Object Counting</h3>
+        <p class="authors"><b>Ruiyao&nbsp;Liu</b>, Jianan&nbsp;Huang, Zhi&nbsp;Wang, Wei&nbsp;Ke</p>
+        <p class="venue-full">AAAI, 2027</p>
+        <p class="tldr">A diffusion-based counter that adapts the class-name embedding in hyperbolic space, making it increasingly specific across the scales of the visual backbone.</p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-media">
+        <img src="images/asdg.jpg" alt="" loading="lazy">
+      </div>
+      <div class="pub-body">
+        <h3>ASDG: MLLM-based Audio Semantics for Dance Generation</h3>
+        <p class="authors">Canyang&nbsp;Guo, <b>Ruiyao&nbsp;Liu</b>, Fudong&nbsp;Xu, Huibin&nbsp;Li, Zengjie&nbsp;Song</p>
+        <p class="venue-full">ACM MM, 2026</p>
+        <p class="tldr">A music-to-dance diffusion model that uses multimodal LLMs to turn audio and coarse style labels into rich text descriptions that guide generation.</p>
+        <div class="pub-links"><a href="https://dl.acm.org/doi/pdf/10.1145/3767308.3835802">Paper</a></div>
+      </div>
+    </article>
+  </section>
+
+</main>
+
+<footer class="container footer">
+  <p>© 2026 Ruiyao Liu</p>
+</footer>
+
+
+<script>
+document.querySelector('.theme-toggle').addEventListener('click', function () {
+  var r = document.documentElement;
+  var dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('theme', r.dataset.theme); } catch (e) {}
+});
+</script>
+<script>
+/* Narrow both intro paragraphs to one shared width at which each last line is as full as possible. */
+(function () {
+  var ps = [].slice.call(document.querySelectorAll('.intro-copy'));
+  if (!ps.length) return;
+  function fill(p) {
+    var r = document.createRange(); r.selectNodeContents(p);
+    var rects = [].slice.call(r.getClientRects()), box = p.getBoundingClientRect();
+    if (!rects.length) return 1;
+    var bottom = Math.max.apply(null, rects.map(function (x) { return x.bottom; }));
+    var right = Math.max.apply(null, rects.filter(function (x) { return x.bottom > bottom - 4; }).map(function (x) { return x.right; }));
+    return (right - box.left) / box.width;
+  }
+  function fit() {
+    ps.forEach(function (p) { p.style.maxWidth = ''; });
+    if (window.innerWidth <= 720) return;
+    var full = ps[0].getBoundingClientRect().width, best = full, bestScore = -1;
+    for (var w = full; w >= full * 0.8; w -= 2) {
+      ps.forEach(function (p) { p.style.maxWidth = w + 'px'; });
+      var s = Math.min.apply(null, ps.map(fill));
+      if (s > bestScore + 0.005) { bestScore = s; best = w; }
+      if (s > 0.93) { best = w; break; }
+    }
+    ps.forEach(function (p) { p.style.maxWidth = best + 'px'; });
+  }
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 100); });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
+})();
+</script>
+</body>
+</html>
+
+</body></html>
