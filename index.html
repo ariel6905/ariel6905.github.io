@@ -165,10 +165,16 @@ img.portrait { object-fit: cover; display: block }
 .contact-list svg { width: 16px; height: 16px; flex: none; fill: var(--text) }
 .contact-list a { color: var(--accent) }
 .kicker { margin: 10px 0 0; color: var(--accent); font-size: 0.874rem; font-weight: 600 }
-.intro-copy { text-align: left; text-wrap: pretty; max-width: none; margin: 20px 0 0; color: color-mix(in srgb, var(--text) 72%, var(--text-2)) }
+.intro-copy { text-align: left; text-wrap: balance; max-width: 42em; margin: 20px 0 0; color: color-mix(in srgb, var(--text) 72%, var(--text-2)) }
 .intro-copy a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-decoration-thickness: 1px; text-underline-offset: 0.22em; transition: color .25s ease, text-decoration-color .25s ease }
 .intro-copy a { white-space: nowrap }
-.intro-copy .kw { color: var(--text); font-weight: 600 }
+.intro-copy .kw { color: var(--text); font-weight: 600; white-space: nowrap }
+/* Fine-tune the short bio opening and the longer research topics on wide screens. */
+@media (min-width: 900px) {
+  .intro-copy:first-of-type::first-line { letter-spacing: .02em }
+  .intro-copy + .intro-copy { letter-spacing: .01em }
+  .intro-copy + .intro-copy::first-line { letter-spacing: -.02em }
+}
 .intro-copy strong { color: var(--text); font-weight: 600 }
 .intro-list { padding-left: 1.2em }
 .intro-list li { margin-bottom: 6px }
@@ -298,35 +304,6 @@ document.querySelector('.theme-toggle').addEventListener('click', function () {
   r.dataset.theme = dark ? 'light' : 'dark';
   try { localStorage.setItem('theme', r.dataset.theme); } catch (e) {}
 });
-</script>
-<script>
-/* Narrow both intro paragraphs to one shared width at which each last line is as full as possible. */
-(function () {
-  var ps = [].slice.call(document.querySelectorAll('.intro-copy'));
-  if (!ps.length) return;
-  function fill(p) {
-    var r = document.createRange(); r.selectNodeContents(p);
-    var rects = [].slice.call(r.getClientRects()), box = p.getBoundingClientRect();
-    if (!rects.length) return 1;
-    var bottom = Math.max.apply(null, rects.map(function (x) { return x.bottom; }));
-    var right = Math.max.apply(null, rects.filter(function (x) { return x.bottom > bottom - 4; }).map(function (x) { return x.right; }));
-    return (right - box.left) / box.width;
-  }
-  function fit() {
-    ps.forEach(function (p) { p.style.maxWidth = ''; });
-    if (window.innerWidth <= 720) return;
-    var full = ps[0].getBoundingClientRect().width, best = full, bestScore = -1;
-    for (var w = full; w >= full * 0.8; w -= 2) {
-      ps.forEach(function (p) { p.style.maxWidth = w + 'px'; });
-      var s = Math.min.apply(null, ps.map(fill));
-      if (s > bestScore + 0.005) { bestScore = s; best = w; }
-      if (s > 0.93) { best = w; break; }
-    }
-    ps.forEach(function (p) { p.style.maxWidth = best + 'px'; });
-  }
-  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 100); });
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
-})();
 </script>
 </body>
 </html>
