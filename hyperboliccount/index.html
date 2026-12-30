@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Hierarchical Hyperbolic Adaptation Enables Scale-Adaptive Conditioning for Zero-Shot Object Counting</title>
+  <meta name="description" content="We adapt a class name to the visual features at each scale of a diffusion model to count objects across changes in size and density.">
+  <meta name="citation_title" content="Hierarchical Hyperbolic Adaptation Enables Scale-Adaptive Conditioning for Zero-Shot Object Counting">
+  <meta name="citation_conference_title" content="AAAI Conference on Artificial Intelligence">
+  <meta name="citation_publication_date" content="2027">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/google-sans.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/noto-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="page.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+</svg>
+<a href="#abstract" class="skip">Skip to abstract</a>
+<header class="hero" id="overview">
+  <h1><span class="first-line">Hierarchical Hyperbolic Adaptation Enables <span class="term">Scale-Adaptive</span></span> Conditioning for <span class="term">Zero-Shot</span> Object Counting</h1>
+  <p class="venue">AAAI 2027</p>
+</header>
+<main>
+  <figure class="overview" id="figure-1">
+    <button type="button" class="zoomable" aria-label="Enlarge Figure 1" data-figure="Figure 1 · Scale-adaptive text embeddings">
+      <img class="concept" src="media/overview.png" width="3044" height="954" fetchpriority="high" alt="The U-Net decoder uses larger hyperbolic radii for finer scales. Attention and density maps compare Stable Diffusion with our method on eight marbles.">
+      <img class="attention" src="media/overview.png" width="3044" height="954" alt="" aria-hidden="true">
+      <span class="zoom-corner" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg></span>
+    </button>
+    <figcaption><strong>Figure 1.</strong> <strong>(a)</strong> Conceptual illustration of our approach. Shallower layers of U-Net decoder correspond to text embeddings with larger hyperbolic radii. <strong>(b)</strong> Qualitative comparison on variable marbles. Cross-attention and density maps are shown for vanilla Stable Diffusion (left) and our method (right), which yields stronger attention across all scales and more accurate density estimation. Labels 12×12 to 48×48 denote the spatial dimensions of feature maps and corresponding cross-attention maps.</figcaption>
+  </figure>
+  <section id="abstract" aria-labelledby="abstract-heading" class="prose">
+    <h2 id="abstract-heading">Abstract</h2>
+    <p>Zero-shot object counting aims to enumerate objects using only class names during testing, without manual annotations. As objects often appear with significant variations in scale and density, accurate counting requires multi-scale learning to support both target localization and density estimation. However, effectively bridging pretrained text representations with multi-scale visual features for counting remains challenging, especially when the text guidance must adapt to diverse visual patterns. To tackle this issue, we explore the representation space and project text embeddings into a hyperbolic manifold that naturally encodes hierarchical structures and supports representing varying numbers of object instances across scales and density levels.</p>
+    <p>Building on this insight, we propose a dynamic text conditioning framework built on a diffusion model. It consists of Hyperbolic Scale Encoding, which adjusts the hyperbolic radius of text embeddings injected across the hierarchy of the visual backbone, and Distribution-Aware Calibration, which modulates the effective radial gain based on target-aware feature statistics. Notably, after adaptation, text embeddings associated with shallower layers naturally exhibit larger hyperbolic radii, revealing radial organization with fine-grained counting cues and local density variations. Our framework provides an interpretable and efficient solution for zero-shot counting, introducing only a small number of learnable parameters. Extensive experiments demonstrate that our method achieves superior performance across multiple benchmarks, especially in crowded scenes on ShanghaiTech-A.</p>
+  </section>
+  <section id="method" aria-labelledby="method-heading">
+    <h2 id="method-heading">Method</h2>
+    <figure class="architecture" id="figure-2">
+      <button type="button" class="zoomable" aria-label="Enlarge Figure 2" data-figure="Figure 2 · Network overview">
+        <img loading="lazy" src="media/architecture.jpg" width="3032" height="1430" alt="An image encoder and a CLIP text encoder feed a denoising U-Net. Hyperbolic Scale Encoding and Distribution-Aware Calibration adapt the text features. The counter uses the fused decoder features to predict a density map.">
+        <span class="zoom-corner" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg></span>
+      </button>
+      <figcaption><strong>Figure 2.</strong> During a single denoising pass, our dynamic text conditioning module, consisting of HSE and DAC, maps text representations into hyperbolic space and adapts them across U-Net decoder layers. The counter predicts the density map from the fused multi-scale features.</figcaption>
+    </figure>
+    <div class="prose">
+      <p><strong>Hyperbolic Scale Encoding (HSE).</strong> We map the CLIP text embedding into a Poincaré ball and learn how to adjust its radius at each decoder scale. This lets the same class name guide both coarse localization and the separation of nearby objects.</p>
+      <p><strong>Distribution-Aware Calibration (DAC).</strong> At the finest scale, we use the weighted mean and standard deviation of the target’s visual features to adjust the embedding’s radius while preserving its direction. This step adapts the prompt to the size and density of objects in the image.</p>
+    </div>
+  </section>
+  <section id="analysis" aria-labelledby="analysis-heading">
+    <h2 id="analysis-heading">Analysis and Visualization</h2>
+    <div class="plots">
+      <figure id="figure-6">
+        <figcaption><strong>Distribution of hyperbolic radii across decoder scales</strong><span>We compare the adapted embeddings (red) with the initial CLIP priors (blue).</span></figcaption>
+        <button type="button" class="zoomable" aria-label="Enlarge hyperbolic radius distributions" data-figure="Distribution of hyperbolic radii across decoder scales">
+          <img loading="lazy" src="media/radii.png" width="1924" height="566" alt="At scales 12, 24 and 48 the red distributions peak at larger radii than the blue CLIP priors. The shift is largest at scale 48.">
+          <span class="zoom-corner" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg></span>
+        </button>
+      </figure>
+      <figure id="figure-7">
+        <figcaption><strong>Layer-wise channel specificity</strong><span>The 50 most active channels at each scale form a staircase pattern across layers.</span></figcaption>
+        <button type="button" class="zoomable" aria-label="Enlarge channel activation heatmap" data-figure="Layer-wise channel specificity">
+          <img loading="lazy" src="media/channels.png" width="1910" height="620" alt="Heatmaps of normalized channel activations. A band of strong activations moves from the top row at scale 12 to the middle row at scale 24 and the bottom row at scale 48.">
+          <span class="zoom-corner" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg></span>
+        </button>
+      </figure>
+    </div>
+    <figure id="examples" aria-label="Visual comparison with T2ICount">
+      <div class="teaser-grid" role="group" aria-label="Ground truth and model predictions">
+        <div class="strip prompts"><span class="axis">Prompt</span><span class="bottles">“sauce bottles”</span><span class="markers">“markers”</span><span class="keys">“keyboard keys”</span><span class="peas">“green peas”</span><span class="apples">“apples”</span></div>
+        <div class="strip original">
+          <div class="axis">Input<small>Ground truth</small></div>
+          <div class="example-cell bottles"><button class="zoomable" data-figure="Input image for sauce bottles · Ground truth 14" aria-label="Enlarge input image for sauce bottles"><img loading="lazy" width="683" height="384" src="media/bottles.jpg" alt="Input image for sauce bottles"></button><span>14</span></div>
+          <div class="example-cell markers"><button class="zoomable" data-figure="Input image for markers · Ground truth 19" aria-label="Enlarge input image for markers"><img loading="lazy" width="408" height="384" src="media/markers.jpg" alt="Input image for markers"></button><span>19</span></div>
+          <div class="example-cell keys"><button class="zoomable" data-figure="Input image for keyboard keys · Ground truth 185" aria-label="Enlarge input image for keyboard keys"><img loading="lazy" width="678" height="384" src="media/keys.jpg" alt="Input image for keyboard keys"></button><span>185</span></div>
+          <div class="example-cell peas"><button class="zoomable" data-figure="Input image for green peas · Ground truth 450" aria-label="Enlarge input image for green peas"><img loading="lazy" width="512" height="384" src="media/peas.jpg" alt="Input image for green peas"></button><span>450</span></div>
+          <div class="example-cell apples"><button class="zoomable" data-figure="Input image for apples · Ground truth 675" aria-label="Enlarge input image for apples"><img loading="lazy" width="576" height="384" src="media/apples.jpg" alt="Input image for apples"></button><span>675</span></div>
+        </div>
+        <div class="strip baseline">
+          <div class="axis">T2ICount<small>Prediction</small></div>
+          <div class="example-cell bottles"><button class="zoomable" data-figure="T2ICount density map for sauce bottles · Predicted count 55.2" aria-label="Enlarge T2ICount density map for sauce bottles"><img loading="lazy" width="683" height="384" src="media/bottles-t2i.jpg" alt="T2ICount density map for sauce bottles"></button><span>55.2</span></div>
+          <div class="example-cell markers"><button class="zoomable" data-figure="T2ICount density map for markers · Predicted count 63.0" aria-label="Enlarge T2ICount density map for markers"><img loading="lazy" width="408" height="384" src="media/markers-t2i.jpg" alt="T2ICount density map for markers"></button><span>63.0</span></div>
+          <div class="example-cell keys"><button class="zoomable" data-figure="T2ICount density map for keyboard keys · Predicted count 168.4" aria-label="Enlarge T2ICount density map for keyboard keys"><img loading="lazy" width="678" height="384" src="media/keys-t2i.jpg" alt="T2ICount density map for keyboard keys"></button><span>168.4</span></div>
+          <div class="example-cell peas"><button class="zoomable" data-figure="T2ICount density map for green peas · Predicted count 472.4" aria-label="Enlarge T2ICount density map for green peas"><img loading="lazy" width="512" height="384" src="media/peas-t2i.jpg" alt="T2ICount density map for green peas"></button><span>472.4</span></div>
+          <div class="example-cell apples"><button class="zoomable" data-figure="T2ICount density map for apples · Predicted count 640.4" aria-label="Enlarge T2ICount density map for apples"><img loading="lazy" width="576" height="384" src="media/apples-t2i.jpg" alt="T2ICount density map for apples"></button><span>640.4</span></div>
+        </div>
+        <div class="strip ours">
+          <div class="axis">Ours<small>Prediction</small></div>
+          <div class="example-cell bottles"><button class="zoomable" data-figure="Ours · Density map for sauce bottles · Predicted count 14.5" aria-label="Enlarge our density map for sauce bottles"><img loading="lazy" width="683" height="384" src="media/bottles-ours.jpg" alt="Our density map for sauce bottles"></button><span>14.5</span></div>
+          <div class="example-cell markers"><button class="zoomable" data-figure="Ours · Density map for markers · Predicted count 19.2" aria-label="Enlarge our density map for markers"><img loading="lazy" width="408" height="384" src="media/markers-ours.jpg" alt="Our density map for markers"></button><span>19.2</span></div>
+          <div class="example-cell keys"><button class="zoomable" data-figure="Ours · Density map for keyboard keys · Predicted count 186.1" aria-label="Enlarge our density map for keyboard keys"><img loading="lazy" width="678" height="384" src="media/keys-ours.jpg" alt="Our density map for keyboard keys"></button><span>186.1</span></div>
+          <div class="example-cell peas"><button class="zoomable" data-figure="Ours · Density map for green peas · Predicted count 451.2" aria-label="Enlarge our density map for green peas"><img loading="lazy" width="512" height="384" src="media/peas-ours.jpg" alt="Our density map for green peas"></button><span>451.2</span></div>
+          <div class="example-cell apples"><button class="zoomable" data-figure="Ours · Density map for apples · Predicted count 666.3" aria-label="Enlarge our density map for apples"><img loading="lazy" width="576" height="384" src="media/apples-ours.jpg" alt="Our density map for apples"></button><span>666.3</span></div>
+        </div>
+      </div>
+      <figcaption>For each prompt, we show the ground-truth count and predictions from T2ICount and our method.</figcaption>
+    </figure>
+  </section>
+</main>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="toolbar"><strong id="viewer-title"></strong>
+    <button class="icon-only" id="minus-scale" aria-label="Zoom out"><svg class="icon"><use href="#minus"/></svg></button>
+    <button id="reset-scale" title="Fit to screen">100%</button>
+    <button class="icon-only" id="plus-scale" aria-label="Zoom in"><svg class="icon"><use href="#plus"/></svg></button>
+    <button class="icon-only" id="close-viewer" aria-label="Close figure" autofocus><svg class="icon"><use href="#close"/></svg></button>
+  </div>
+  <div id="zoom-area" tabindex="0"><div id="zoom-canvas"><img id="large" alt=""></div></div>
+</dialog>
+</body>
+</html>
