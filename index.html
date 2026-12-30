@@ -100,6 +100,9 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: 
 .pub-body h3 a { color: var(--text) }
 .pub-body h3 a:hover { color: var(--accent); text-decoration: none }
 .authors { color: var(--text-2); font-size: 13px; margin: 0 0 2px }
+@media (min-width: 864px) {
+  .authors-long { font-size: 11px; letter-spacing: -.025em; line-height: 1.6; text-wrap: balance }
+}
 .authors b { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--text-3); text-underline-offset: 3px }
 .venue-full { color: var(--text); font-size: 13px; font-weight: 500; margin: 0 }
 .tldr { color: color-mix(in srgb, var(--text) 72%, var(--text-2)); font-size: 13px; margin: 4px 0 0 }
@@ -263,7 +266,7 @@ img.portrait { object-fit: cover; display: block }
       </div>
       <div class="pub-body">
         <h3>MathGen: Revealing the Illusion of Mathematical Precision through Text-to-Image Generation</h3>
-        <p class="authors"><b>Ruiyao&nbsp;Liu*</b>, Hui&nbsp;Shen*, Ping&nbsp;Zhang*, Yunta&nbsp;Hsieh, Yifan&nbsp;Zhang, Jing&nbsp;Xu, Qi&nbsp;Han, Junchen&nbsp;Li, Jiawei&nbsp;Lu, Jianing&nbsp;Ma, Jiaqi&nbsp;Mo, Sicheng&nbsp;Chen, Zhen&nbsp;Zhang, Zhongwei&nbsp;Wan, Jing&nbsp;Xiong, Xin&nbsp;Wang, Ziyuan&nbsp;Liu, Hangrui&nbsp;Cao, Ngai&nbsp;Wong</p>
+        <p class="authors authors-long"><b>Ruiyao&nbsp;Liu*</b>, Hui&nbsp;Shen*, Ping&nbsp;Zhang*, Yunta&nbsp;Hsieh, Yifan&nbsp;Zhang, Jing&nbsp;Xu, Qi&nbsp;Han, Junchen&nbsp;Li, Jiawei&nbsp;Lu, Jianing&nbsp;Ma, Jiaqi&nbsp;Mo, Sicheng&nbsp;Chen, Zhen&nbsp;Zhang, Zhongwei&nbsp;Wan, Jing&nbsp;Xiong, Xin&nbsp;Wang, Ziyuan&nbsp;Liu, Hangrui&nbsp;Cao, Ngai&nbsp;Wong</p>
         <p class="venue-full">TMLR, 2026</p>
         <p class="tldr">A benchmark that tests whether text-to-image models can faithfully render mathematical constraints, checking each generated image with an executable verifier script.</p>
         <div class="pub-links"><a href="https://arxiv.org/abs/2603.27959">Paper</a><a href="https://mathgen-t2i.github.io/">Project Page</a><a href="https://github.com/Liuruiyao/MathGen">Code</a><a href="https://huggingface.co/datasets/arielyao/MathGen">Dataset</a></div>
